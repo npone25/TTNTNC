@@ -1,0 +1,22 @@
+{
+ "run_name": "exps-nb4-cap6_pg-v1-01",
+ "stt": 5,
+ "phien_ban": "v1",
+ "notebook": "nb4_cap6_rq2.ipynb",
+ "commit": "e66be44",
+ "nguoi_viet_code": "Trần Quỳnh Hương",
+ "nguoi_chay": "Nguyễn Trọng Phúc",
+ "muc_tieu": "Cấp 6 phiên bản 1, lần 1: REINFORCE 300 + 300 lô, khởi tạo ngẫu nhiên",
+ "train_pg": {
+  "stage1_batches": 1500,
+  "stage2_batches": 1500,
+  "games_per_batch": 10,
+  "gamma": 0.95,
+  "learning_rate": 0.00025,
+  "pool_size": 5,
+  "eval_every": 100,
+  "checkpoint_every": 250,
+  "seed": 2026
+ },
+ "log_tho_tung_van": []
+}

@@ -1,0 +1,59 @@
+{
+ "run_name": "exps-nb7-seed-v2-01",
+ "stt": 15,
+ "phien_ban": "v2",
+ "notebook": "nb7_anh_huong_seed.ipynb",
+ "commit": "2244203",
+ "nguoi_viet_code": "Nguyễn Trọng Phúc",
+ "nguoi_chay": "Nguyễn Trọng Phúc",
+ "muc_tieu": "Ảnh hưởng seed huấn luyện cấp 5 và seed ván đấu, phiên bản 2",
+ "seed": 2026,
+ "agents": {
+  "random": {
+   "type": "random"
+  },
+  "cap1": {
+   "type": "cap1"
+  },
+  "cap2": {
+   "type": "cap2"
+  },
+  "cap3": {
+   "type": "cap3",
+   "params": {
+    "depth": 3
+   }
+  },
+  "cap4": {
+   "type": "cap4",
+   "params": {
+    "num_simulations": 400,
+    "temperature": 1.4
+   }
+  },
+  "cap5": {
+   "type": "cap5",
+   "model": "files/policy_conn.keras"
+  },
+  "cap6": {
+   "type": "cap6",
+   "model": "files/pg_conn.keras"
+  },
+  "cap7": {
+   "type": "cap7",
+   "prior_model": "files/policy_conn.keras",
+   "value_model": "files/value_conn.keras",
+   "fast_model": "files/policy_conn.keras",
+   "params": {
+    "num_simulations": 200,
+    "c_puct": 0.5,
+    "mix": 0.0,
+    "rollout_depth": 10,
+    "win_check": true
+   }
+  }
+ },
+ "log_tho_tung_van": [
+  "results/logs/nb7_seed_van_dau.jsonl"
+ ]
+}

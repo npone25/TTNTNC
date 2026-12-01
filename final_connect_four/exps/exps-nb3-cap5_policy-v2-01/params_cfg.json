@@ -1,0 +1,111 @@
+{
+ "run_name": "exps-nb3-cap5_policy-v2-01",
+ "stt": 10,
+ "phien_ban": "v2",
+ "notebook": "nb3_cap5_policy.ipynb",
+ "commit": "88fd114",
+ "nguoi_viet_code": "Trần Quỳnh Hương (tác tử), Nguyễn Trọng Phúc (dữ liệu, gán nhãn)",
+ "nguoi_chay": "Nguyễn Trọng Phúc",
+ "muc_tieu": "Cấp 5 phiên bản 2: gán nhãn mọi thế bằng Alpha-Beta độ sâu 5, học có giám sát",
+ "data": {
+  "games_per_machine": 1000,
+  "minimax_depth": 3,
+  "mcts_simulations": 1000,
+  "seeds": {
+   "phuc": 1,
+   "huong": 2,
+   "thienphuc": 3
+  },
+  "label_depth": 5,
+  "label_processes": null
+ },
+ "train_policy": {
+  "epochs": 30,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "patience": 5,
+  "mirror": true
+ },
+ "thong_so_huan_luyen": {
+  "epochs": 30,
+  "epochs_run": 12,
+  "best_epoch": 7,
+  "patience": 5,
+  "batch_size": 128,
+  "train_seconds": 113.3,
+  "val_loss": 1.0384190082550049,
+  "val_accuracy": 0.5791646838188171,
+  "test_loss": 1.0228756666183472,
+  "test_accuracy": 0.5884861350059509,
+  "n_train": 101427,
+  "n_val": 6297,
+  "n_test": 6097,
+  "mirror": true,
+  "learning_rate": 0.001,
+  "kind": "search_policy"
+ },
+ "du_lieu": {
+  "files/games_phuc.p.json": {
+   "seed": 1,
+   "n_games_target": 1000,
+   "minimax_depth": 3,
+   "mcts_simulations": 1000,
+   "machine": {
+    "system": "Windows",
+    "release": "11",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 16,
+    "python": "3.13.5"
+   },
+   "n_games_done": 1000,
+   "seconds": 4329.9
+  },
+  "files/games_huong.p.json": {
+   "seed": 2,
+   "n_games_target": 1000,
+   "minimax_depth": 3,
+   "mcts_simulations": 1000,
+   "machine": {
+    "system": "Windows",
+    "release": "11",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 16,
+    "python": "3.13.5"
+   },
+   "n_games_done": 1000,
+   "seconds": 3991.2
+  },
+  "files/games_thienphuc.p.json": {
+   "seed": 3,
+   "n_games_target": 1000,
+   "minimax_depth": 3,
+   "mcts_simulations": 1000,
+   "machine": {
+    "system": "Windows",
+    "release": "11",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 16,
+    "python": "3.13.5"
+   },
+   "n_games_done": 1000,
+   "seconds": 3782.6
+  },
+  "files/nhan_alphabeta.p.json": {
+   "depth": 5,
+   "processes": 14,
+   "n_positions": 66314,
+   "machine": {
+    "system": "Windows",
+    "release": "11",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 16,
+    "python": "3.13.5"
+   },
+   "n_done": 66314,
+   "seconds": 2169.1
+  }
+ },
+ "log_tho_tung_van": [
+  "results/logs/nb3_danh_gia_cap5.jsonl"
+ ]
+}

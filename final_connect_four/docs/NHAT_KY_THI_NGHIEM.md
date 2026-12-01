@@ -10,7 +10,7 @@ Ghi lại theo thứ tự thời gian mọi lần chạy, kết quả chính và
 
 ## Phiên bản 1 (tag `v1-ket-qua`, commit `91e7cb1`)
 
-Kết quả và mô hình của phiên bản này được giữ ở `results/v1/` và `files/v1/` (commit `0e918a4`).
+Kết quả và mô hình của phiên bản này được giữ trong các thư mục `exps/exps-*-v1-*` (trước đây ở `results/v1/`, `files/v1/`, commit `0e918a4`).
 
 ### Chuẩn bị
 
@@ -94,7 +94,7 @@ Phiên bản 2 (`a3726a5`) giữ nguyên 3000 ván và đổi ba điểm:
 - RQ2, 200 ván mỗi cặp: cấp 6 thắng cấp 5 với score 0,74 [0,68; 0,80]. Trước đối thủ chung, cấp 6 không hơn cấp 5: cấp 1 được 0,83 so với 0,85; cấp 2 được 0,09 so với 0,13; cấp 3 được 0,035 so với 0,20; cấp 4 được 0,02 so với 0,04. Chiến thuật đúng 32,5% (cấp 5: 30%).
 - Nhận xét: học tăng cường bằng cách đấu cấp 5 và checkpoint của chính nó làm cấp 6 giỏi khai thác điểm yếu của cấp 5, nhưng không giỏi hơn trước đối thủ khác.
 
-### Cấp 7, lần 1 (dừng giữa chừng; kết quả ở `results/v2_lan1/`, mạng value ở `files/v2_lan1/`)
+### Cấp 7, lần 1 (dừng giữa chừng; kết quả và mạng value ở `exps/exps-nb5-cap7_rq3-v2-01/`)
 
 - Mạng value 3 lớp học kết quả ván, có thay nhãn bằng kết quả tìm kiếm chứng minh (chỉ 196 thế đổi nhãn). Dừng ở epoch 7, giữ epoch 2; test acc 0,690. Từ epoch 2, val_loss tăng trong khi train acc lên 0,84: mạng học thuộc ván.
 - Dò `c_puct` bằng 60 ván với cấp 4: 1,0 được 0,425; 1,5 được 0,308; 3,0 được 0,275. Giá trị tốt nhất nằm ở mép dải, và ở mọi giá trị cấp 7 đều thua cấp 4.

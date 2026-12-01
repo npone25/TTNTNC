@@ -1,0 +1,60 @@
+{
+ "run_name": "exps-nb2-cap3_4_rq1-01",
+ "stt": 2,
+ "phien_ban": "chung",
+ "notebook": "nb2_cap3_4_rq1.ipynb",
+ "commit": "91e7cb1",
+ "nguoi_viet_code": "Phạm Thiên Phúc (cấp 3, thế chiến thuật), Nguyễn Trọng Phúc (cấp 4)",
+ "nguoi_chay": "Nguyễn Trọng Phúc",
+ "muc_tieu": "RQ1: Alpha-Beta và MCTS cùng thời gian; ablation cắt tỉa, số mô phỏng, hàm lượng giá",
+ "rq1": {
+  "time_limits": [
+   0.2,
+   0.5,
+   1.0
+  ],
+  "games_per_pair": 200,
+  "seed": 100
+ },
+ "ablation_pruning": {
+  "depths": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "positions": 50,
+  "seed": 50
+ },
+ "ablation_mcts_simulations": {
+  "simulations": [
+   25,
+   50,
+   100,
+   200,
+   400,
+   800,
+   1600
+  ],
+  "opponent": "cap2",
+  "games_per_pair": 100,
+  "seed": 200
+ },
+ "ablation_eval": {
+  "variants": [
+   "quan_x_duong_mo",
+   "duong_mo",
+   "trong_so_5_2_3",
+   "khong_luong_gia"
+  ],
+  "opponent": "cap2",
+  "games_per_pair": 100,
+  "opening_random_moves": 2,
+  "seed": 300
+ },
+ "log_tho_tung_van": [
+  "results/logs/nb2_rq1.jsonl",
+  "results/logs/nb2_ablation_mcts.jsonl",
+  "results/logs/nb2_ablation_luong_gia.jsonl"
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "so_the_gan_nhan": 66314,
+ "gan_nhan_giay": 2169.1,
+ "test_acc": 0.588,
+ "epoch_giu": 7,
+ "dau_cap1": 0.91,
+ "dau_cap2": 0.16,
+ "dau_cap3": 0.17,
+ "chien_thuat": 0.3
+}

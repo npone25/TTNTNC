@@ -8,6 +8,8 @@ Repository: https://github.com/npone25/TTNTNC (thư mục `final_connect_four`)
 
 Drive: Dataset + video demo: [drive.google.com/drive/folders/1U9M8nNIO_76e9NzCOL4WR5rA72ceIByc?usp=sharing](https://drive.google.com/drive/folders/1U9M8nNIO_76e9NzCOL4WR5rA72ceIByc?usp=sharing)
 
+Quản lý đồ án (Google Sheets: nhật ký thí nghiệm, phân công trục dọc và trục ngang, nhật ký công việc): [docs.google.com/spreadsheets/d/1c6P63xOpVAlLYWXv5XYVLPWbAFs-yJK8i2rG37GFDbs](https://docs.google.com/spreadsheets/d/1c6P63xOpVAlLYWXv5XYVLPWbAFs-yJK8i2rG37GFDbs/edit?usp=sharing). Kết quả từng lần chạy thí nghiệm nằm trong `exps/` (xem `exps/README.md`).
+
 ## Sản phẩm nộp và vị trí
 
 | Yêu cầu                                    | Vị trí                                                                                                                                                                                                                                                                                                                                                   |
@@ -28,8 +30,8 @@ Drive: Dataset + video demo: [drive.google.com/drive/folders/1U9M8nNIO_76e9NzCOL
 
 ### Hai phiên bản
 
-- **Phiên bản 1** (tag git `v1-ket-qua`; kết quả trong `results/v1/`, mô hình trong `files/v1/`): cấp 5 học nước đi của bên thắng trong ván chuyên gia, cấp 6 học tăng cường từ trọng số ngẫu nhiên.
-- **Phiên bản 2** (hiện tại): cấp 5 học nhãn Alpha-Beta tìm sâu ở mọi thế cờ; cấp 6 khởi tạo từ cấp 5 rồi học tăng cường; cấp 7 dùng mạng value hồi quy điểm Alpha-Beta tìm sâu trên thế chuyên gia và thế tự chơi, kiểm tra thắng ngay ở lá, `c_puct` chọn bằng ván thử riêng. Lần đầu của cấp 7 trong phiên bản này (mạng value học kết quả ván) được giữ ở `results/v2_lan1/` và `files/v2_lan1/`.
+- **Phiên bản 1** (tag git `v1-ket-qua`; kết quả và mô hình trong các thư mục `exps/exps-*-v1-*`): cấp 5 học nước đi của bên thắng trong ván chuyên gia, cấp 6 học tăng cường từ trọng số ngẫu nhiên.
+- **Phiên bản 2** (hiện tại): cấp 5 học nhãn Alpha-Beta tìm sâu ở mọi thế cờ; cấp 6 khởi tạo từ cấp 5 rồi học tăng cường; cấp 7 dùng mạng value hồi quy điểm Alpha-Beta tìm sâu trên thế chuyên gia và thế tự chơi, kiểm tra thắng ngay ở lá, `c_puct` chọn bằng ván thử riêng. Lần đầu của cấp 7 trong phiên bản này (mạng value học kết quả ván) được giữ ở `exps/exps-nb5-cap7_rq3-v2-01/`.
 
 Lý do và số liệu của từng bước nằm trong `docs/NHAT_KY_THI_NGHIEM.md`.
 
@@ -96,6 +98,8 @@ Thứ tự chạy (notebook sau dùng kết quả của notebook trước):
 6. `nb6_giai_dau_tong_hop`: giải vòng tròn cấp 1-7, ma trận đối đầu, ảnh hưởng bên đi trước,
    chi phí tính toán, độ chính xác chiến thuật, ván minh họa.
 7. `nb7_anh_huong_seed`: ảnh hưởng của seed huấn luyện (cấp 5) và seed ván đấu (cấp 4 đấu cấp 3).
+8. `phan_tich_van_thang.py`: đọc log 4.200 ván giải vòng tròn, phân tích cột giữa, hướng thắng, thế đôi,
+   thế mở đầu và độ đa dạng ván; lưu `results/tables/nb8_phan_tich_van_thang.json` và hình `nb8_*.png`.
 
 Mỗi ván của các cặp có tác tử tất định mở đầu bằng 2 nước ngẫu nhiên có seed (`opening_random_moves`),
 để 200 ván không lặp lại cùng một ván.
@@ -118,13 +122,15 @@ Mọi tác tử nhận `env` và trả về một cột 1-7, không làm thay đ
 
 - utils/: toàn bộ mã nguồn (engine, tác tử, mạng, giải đấu)
 - nb1 … nb7: notebook chạy thí nghiệm, tạo bảng và hình
+- phan_tich_van_thang.py: phân tích ván thắng (chạy `python phan_tich_van_thang.py`)
 - tests/: kiểm thử tự động
-- files/: dataset, mô hình `.keras`; `files/v1/`: mô hình phiên bản 1
-- results/: log thô (logs/), bảng (tables/), hình (figures/); `results/v1/`: kết quả phiên bản 1
+- files/: dataset và 3 mô hình cuối `.keras` (cấp 5, cấp 6, mạng value cấp 7)
+- results/: log thô (logs/), bảng (tables/), hình (figures/) của phiên bản hiện tại, do notebook ghi ra
+- exps/: quản lý kết quả thí nghiệm, mỗi lần chạy một thư mục (tham số, log chạy, đường cong học, số liệu, mô hình, notebook đã chạy), kèm nhật ký thí nghiệm `exps/nhat_ky_thi_nghiem.csv`; xem `exps/README.md`
 - docs/: hướng dẫn nhóm, nhật ký thí nghiệm, hướng phát triển, báo cáo, slide, poster
 - tham_khao_sach/: bản gốc mã sách để đối chiếu
 
-Checkpoint trung gian của cấp 6 (`files/pg_checkpoints*/`) quá nặng để đưa lên git, có trong file ZIP nộp.
+Checkpoint trung gian của cấp 6 (`exps/exps-nb4-cap6_pg-v2-01/checkpoints/`) quá nặng để đưa lên git, có trong file ZIP nộp.
 
 ## 7. Phần kế thừa
 

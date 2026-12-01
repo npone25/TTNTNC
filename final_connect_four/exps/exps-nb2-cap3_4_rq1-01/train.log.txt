@@ -1,0 +1,139 @@
+---------- ô 1: # QUICK = True: chạy thử vài ván, vài epoch để kiểm tra code (ghi vào thư mục con thu_nhanh/) ----------
+Chế độ: chạy thật. Log: results/logs\ | Hình: results\figures\ | Mô hình: files\
+Cấu hình máy: {'system': 'Windows', 'release': '11', 'processor': 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel', 'cpu_count': 16, 'python': '3.13.5'}
+
+---------- ô 2: tactics_path = ex.model("tactics.json") ----------
+Sinh bộ thế cờ mất 30.9 giây
+Số thế mỗi nhóm: {'win_now': 14, 'must_block': 13, 'double_threat': 13}
+
+---------- ô 3: rows = [] ----------
+  tác tử  win_now  must_block  double_threat   all
+0   cap1    0.214       0.154          0.385  0.25
+1   cap2    1.000       1.000          1.000  1.00
+2   cap3    1.000       1.000          1.000  1.00
+3   cap4    1.000       1.000          1.000  1.00
+
+---------- ô 4: import random ----------
+xong độ sâu 2
+
+xong độ sâu 3
+
+xong độ sâu 4
+
+xong độ sâu 5
+
+   độ sâu  nút: không cắt  nút: cắt, 1→7  nút: cắt, giữa trước  ms: không cắt  \
+0       2             342            220                   169           45.4   
+1       3            2192           1014                   658          293.5   
+2       4           13957           3664                  1862         1695.3   
+3       5           87739          15563                  7226         9509.6   
+
+   ms: cắt, 1→7  ms: cắt, giữa trước điểm gốc giống nhau  
+0          26.5                 18.4               50/50  
+1         125.9                 76.6               50/50  
+2         391.8                178.6               50/50  
+3        1510.8                634.4               50/50
+
+---------- ô 5: fig, ax = plt.subplots(figsize=(7, 4.2)) ----------
+<Figure size 700x420 with 1 Axes>
+
+---------- ô 6: mcts_cfg = cfg["ablation_mcts_simulations"] ----------
+cap4_25mp vs cap2: 16-1-83 (thắng-hòa-thua), score 0.165 [0.105, 0.250], thời gian TB 5.9 ms, p95 8.4 ms
+
+cap4_50mp vs cap2: 35-0-65 (thắng-hòa-thua), score 0.350 [0.264, 0.447], thời gian TB 11.1 ms, p95 16.4 ms
+
+cap4_100mp vs cap2: 66-3-31 (thắng-hòa-thua), score 0.675 [0.578, 0.759], thời gian TB 21.6 ms, p95 33.7 ms
+
+cap4_200mp vs cap2: 85-2-13 (thắng-hòa-thua), score 0.860 [0.779, 0.915], thời gian TB 43.0 ms, p95 66.1 ms
+
+cap4_400mp vs cap2: 89-4-7 (thắng-hòa-thua), score 0.910 [0.838, 0.952], thời gian TB 85.4 ms, p95 132.1 ms
+
+cap4_800mp vs cap2: 95-2-3 (thắng-hòa-thua), score 0.960 [0.902, 0.984], thời gian TB 174.9 ms, p95 275.4 ms
+
+cap4_1600mp vs cap2: 98-0-2 (thắng-hòa-thua), score 0.980 [0.930, 0.994], thời gian TB 356.4 ms, p95 551.4 ms
+
+        tác tử  mô phỏng/nước đối thủ  số ván  thắng  hòa  thua  score  \
+0    cap4_25mp             25    cap2     100     16    1    83  0.165   
+1    cap4_50mp             50    cap2     100     35    0    65  0.350   
+2   cap4_100mp            100    cap2     100     66    3    31  0.675   
+3   cap4_200mp            200    cap2     100     85    2    13  0.860   
+4   cap4_400mp            400    cap2     100     89    4     7  0.910   
+5   cap4_800mp            800    cap2     100     95    2     3  0.960   
+6  cap4_1600mp           1600    cap2     100     98    0     2  0.980   
+
+       Wilson 95%  TB (ms)  p95 (ms)  xử thua  
+0  [0.105, 0.250]      5.9       8.4        0  
+1  [0.264, 0.447]     11.1      16.4        0  
+2  [0.578, 0.759]     21.6      33.7        0  
+3  [0.779, 0.915]     43.0      66.1        0  
+4  [0.838, 0.952]     85.4     132.1        0  
+5  [0.902, 0.984]    174.9     275.4        0  
+6  [0.930, 0.994]    356.4     551.4        0
+
+---------- ô 7: fig = plot_scores(sim_list, {"cấp 4 đấu cấp 2": mcts_summaries}, "số mô phỏng mỗi nước", ----------
+<Figure size 700x420 with 1 Axes>
+
+---------- ô 9: eval_cfg = cfg["ablation_eval"] ----------
+quan_x_duong_mo vs cap2: 100-0-0 (thắng-hòa-thua), score 1.000 [0.963, 1.000], thời gian TB 59.7 ms, p95 116.5 ms
+
+duong_mo vs cap2: 92-3-5 (thắng-hòa-thua), score 0.935 [0.869, 0.969], thời gian TB 80.2 ms, p95 166.6 ms
+
+duong_mo vs quan_x_duong_mo: 23-29-48 (thắng-hòa-thua), score 0.375 [0.286, 0.473], thời gian TB 62.7 ms, p95 170.3 ms
+
+trong_so_5_2_3 vs cap2: 98-0-2 (thắng-hòa-thua), score 0.980 [0.930, 0.994], thời gian TB 100.0 ms, p95 195.3 ms
+
+trong_so_5_2_3 vs quan_x_duong_mo: 35-18-47 (thắng-hòa-thua), score 0.440 [0.347, 0.538], thời gian TB 68.4 ms, p95 172.2 ms
+
+khong_luong_gia vs cap2: 60-14-26 (thắng-hòa-thua), score 0.670 [0.573, 0.754], thời gian TB 8.3 ms, p95 16.7 ms
+
+khong_luong_gia vs quan_x_duong_mo: 3-2-95 (thắng-hòa-thua), score 0.040 [0.016, 0.098], thời gian TB 6.3 ms, p95 12.0 ms
+
+            tác tử          đối thủ  số ván  thắng  hòa  thua  score  \
+0  quan_x_duong_mo             cap2     100    100    0     0  1.000   
+1         duong_mo             cap2     100     92    3     5  0.935   
+2         duong_mo  quan_x_duong_mo     100     23   29    48  0.375   
+3   trong_so_5_2_3             cap2     100     98    0     2  0.980   
+4   trong_so_5_2_3  quan_x_duong_mo     100     35   18    47  0.440   
+5  khong_luong_gia             cap2     100     60   14    26  0.670   
+6  khong_luong_gia  quan_x_duong_mo     100      3    2    95  0.040   
+
+       Wilson 95%  TB (ms)  p95 (ms)  xử thua  
+0  [0.963, 1.000]     59.7     116.5        0  
+1  [0.869, 0.969]     80.2     166.6        0  
+2  [0.286, 0.473]     62.7     170.3        0  
+3  [0.930, 0.994]    100.0     195.3        0  
+4  [0.347, 0.538]     68.4     172.2        0  
+5  [0.573, 0.754]      8.3      16.7        0  
+6  [0.016, 0.098]      6.3      12.0        0
+
+---------- ô 10: rq1_cfg = cfg["rq1"] ----------
+cap3_0.2s vs cap4_0.2s: 105-1-94 (thắng-hòa-thua), score 0.527 [0.458, 0.596], thời gian TB 185.0 ms, p95 230.0 ms | chạy mất 1156 giây
+
+cap3_0.5s vs cap4_0.5s: 92-0-108 (thắng-hòa-thua), score 0.460 [0.392, 0.529], thời gian TB 450.0 ms, p95 536.0 ms | chạy mất 2769 giây
+
+cap3_1.0s vs cap4_1.0s: 79-5-116 (thắng-hòa-thua), score 0.407 [0.342, 0.477], thời gian TB 859.7 ms, p95 1031.5 ms | chạy mất 5451 giây
+
+      tác tử    đối thủ  số ván  thắng  hòa  thua  score      Wilson 95%  \
+0  cap3_0.2s  cap4_0.2s     200    105    1    94  0.527  [0.458, 0.596]   
+1  cap3_0.5s  cap4_0.5s     200     92    0   108  0.460  [0.392, 0.529]   
+2  cap3_1.0s  cap4_1.0s     200     79    5   116  0.407  [0.342, 0.477]   
+
+   TB (ms)  p95 (ms)  xử thua  giây/nước  độ sâu TB cấp 3  số nút TB cấp 3  \
+0    185.0     230.0        0        0.2         4.297929      2242.903808   
+1    450.0     536.0        0        0.5         4.950673      4232.293894   
+2    859.7    1031.5        0        1.0         6.081026     10940.087863   
+
+   số mô phỏng TB cấp 4  p95 cấp 4 (ms)  
+0           1579.306792           200.9  
+1           2509.539044           501.4  
+2           7176.146739          1000.8
+
+---------- ô 11: plot_scores(time_limits, {"cấp 3 đấu cấp 4": rq1_summaries}, "thời gian mỗi nước (giây)", ----------
+<Figure size 700x420 with 1 Axes>
+<Figure size 700x420 with 1 Axes>
+
+---------- ô 12: # Ảnh hưởng bên đi trước trong RQ1: score của cấp 3 khi cầm đỏ và khi cầm vàng ----------
+                      cặp  score cấp 3 cầm đỏ  score cấp 3 cầm vàng
+0  cap3_0.2s vs cap4_0.2s               0.495                  0.56
+1  cap3_0.5s vs cap4_0.5s               0.320                  0.60
+2  cap3_1.0s vs cap4_1.0s               0.305                  0.51

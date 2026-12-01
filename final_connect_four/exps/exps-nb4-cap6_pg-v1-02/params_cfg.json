@@ -1,0 +1,39 @@
+{
+ "run_name": "exps-nb4-cap6_pg-v1-02",
+ "stt": 6,
+ "phien_ban": "v1",
+ "notebook": "nb4_cap6_rq2.ipynb",
+ "commit": "8c6d8c7",
+ "nguoi_viet_code": "Trần Quỳnh Hương",
+ "nguoi_chay": "Nguyễn Trọng Phúc",
+ "muc_tieu": "Cấp 6 phiên bản 1, lần 3: 1500 + 1500 lô, sửa lỗi NaN (lần 2 hỏng ở lô 700)",
+ "train_pg": {
+  "stage1_batches": 1500,
+  "stage2_batches": 1500,
+  "games_per_batch": 10,
+  "gamma": 0.95,
+  "learning_rate": 0.00025,
+  "pool_size": 5,
+  "eval_every": 100,
+  "checkpoint_every": 250,
+  "seed": 2026
+ },
+ "rq2": {
+  "opponents": [
+   "cap1",
+   "cap2",
+   "cap3",
+   "cap4"
+  ],
+  "games_per_pair": 200,
+  "opening_random_moves": 2,
+  "seed": 400
+ },
+ "thong_so_huan_luyen": {
+  "games_per_batch": 10,
+  "gamma": 0.95,
+  "learning_rate": 0.00025,
+  "pool_size": 5
+ },
+ "log_tho_tung_van": []
+}

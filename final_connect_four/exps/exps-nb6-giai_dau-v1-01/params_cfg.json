@@ -1,0 +1,69 @@
+{
+ "run_name": "exps-nb6-giai_dau-v1-01",
+ "stt": 8,
+ "phien_ban": "v1",
+ "notebook": "nb6_giai_dau_tong_hop.ipynb",
+ "commit": "91e7cb1",
+ "nguoi_viet_code": "Nguyễn Trọng Phúc",
+ "nguoi_chay": "Nguyễn Trọng Phúc",
+ "muc_tieu": "Giải vòng tròn cấp 1-7 phiên bản 1",
+ "tournament": {
+  "agents": [
+   "cap1",
+   "cap2",
+   "cap3",
+   "cap4",
+   "cap5",
+   "cap6",
+   "cap7"
+  ],
+  "games_per_pair": 200,
+  "seed": 0,
+  "opening_random_moves": 2
+ },
+ "agents": {
+  "random": {
+   "type": "random"
+  },
+  "cap1": {
+   "type": "cap1"
+  },
+  "cap2": {
+   "type": "cap2"
+  },
+  "cap3": {
+   "type": "cap3",
+   "params": {
+    "depth": 3
+   }
+  },
+  "cap4": {
+   "type": "cap4",
+   "params": {
+    "num_simulations": 400,
+    "temperature": 1.4
+   }
+  },
+  "cap5": {
+   "type": "cap5",
+   "model": "files/policy_conn.keras"
+  },
+  "cap6": {
+   "type": "cap6",
+   "model": "files/pg_conn.keras"
+  },
+  "cap7": {
+   "type": "cap7",
+   "prior_model": "files/policy_conn.keras",
+   "value_model": "files/value_conn.keras",
+   "fast_model": "files/policy_conn.keras",
+   "params": {
+    "num_simulations": 200,
+    "c_puct": 1.5,
+    "mix": 0.0,
+    "rollout_depth": 10
+   }
+  }
+ },
+ "log_tho_tung_van": []
+}

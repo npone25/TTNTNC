@@ -1,0 +1,35 @@
+{
+ "the_moi_tu_choi": 53845,
+ "tong_the_value": 120159,
+ "k": 10,
+ "value_test_mse": 0.161,
+ "moc_mse": 0.336,
+ "c_puct_0.5_0.7_1.0_1.5": [
+  0.75,
+  0.617,
+  0.55,
+  0.6
+ ],
+ "win_check_bat_tat": [
+  0.75,
+  0.633
+ ],
+ "ablation_thuan_prior_value_day_du": [
+  0.075,
+  0.282,
+  0.618,
+  0.652
+ ],
+ "rq3_mo_phong_50_200_800": [
+  0.887,
+  0.848,
+  0.698
+ ],
+ "rq3_thoi_gian_0.2_0.5_1.0": [
+  0.422,
+  0.422,
+  0.287
+ ],
+ "dau_cap5": 0.935,
+ "chien_thuat": 0.8
+}

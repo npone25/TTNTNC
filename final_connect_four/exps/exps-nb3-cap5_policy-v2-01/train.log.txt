@@ -1,0 +1,147 @@
+---------- ô 1: # QUICK = True: chạy thử vài ván, vài epoch để kiểm tra code (ghi vào thư mục con thu_nhanh/) ----------
+Chế độ: chạy thật. Log: results/logs\ | Hình: results\figures\ | Mô hình: files\
+Cấu hình máy: {'system': 'Windows', 'release': '11', 'processor': 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel', 'cpu_count': 16, 'python': '3.13.5'}
+
+---------- ô 2: PARTS_TO_RUN = ["phuc", "huong", "thienphuc"] ----------
+Phần phuc đã xong, bỏ qua
+Phần huong đã xong, bỏ qua
+Phần thienphuc đã xong, bỏ qua
+
+---------- ô 3: paths = [] ----------
+                file  seed  số ván    giây  \
+0       games_phuc.p     1    1000  4329.9   
+1      games_huong.p     2    1000  3991.2   
+2  games_thienphuc.p     3    1000  3782.6   
+
+                                                 CPU  số nhân hệ điều hành  
+0  Intel64 Family 6 Model 154 Stepping 3, Genuine...       16      Windows  
+1  Intel64 Family 6 Model 154 Stepping 3, Genuine...       16      Windows  
+2  Intel64 Family 6 Model 154 Stepping 3, Genuine...       16      Windows
+
+---------- ô 4: red = 0 ----------
+3000 ván | đỏ thắng 0.479, vàng thắng 0.430, hòa 0.091
+độ dài ván: trung bình 33.3 nước, ngắn nhất 7, dài nhất 42
+
+---------- ô 5: label_depth = ex.n(cfg["data"]["label_depth"], 3) ----------
+Số thế cờ cần gán nhãn (đã bỏ thế trùng): 66314
+
+đã gán nhãn 5000/66314 thế, 203.1 giây
+
+đã gán nhãn 10000/66314 thế, 374.3 giây
+
+đã gán nhãn 15000/66314 thế, 559.7 giây
+
+đã gán nhãn 20000/66314 thế, 734.1 giây
+
+đã gán nhãn 25000/66314 thế, 901.9 giây
+
+đã gán nhãn 30000/66314 thế, 1063.1 giây
+
+đã gán nhãn 35000/66314 thế, 1224.9 giây
+
+đã gán nhãn 40000/66314 thế, 1386.2 giây
+
+đã gán nhãn 45000/66314 thế, 1543.3 giây
+
+đã gán nhãn 50000/66314 thế, 1702.7 giây
+
+đã gán nhãn 55000/66314 thế, 1837.9 giây
+
+đã gán nhãn 60000/66314 thế, 1992.2 giây
+
+đã gán nhãn 65000/66314 thế, 2130.4 giây
+
+đã gán nhãn 66314/66314 thế, 2169.1 giây
+Gán nhãn 66314 thế, độ sâu 5, 14 tiến trình, 2169.1 giây
+Tìm kiếm chứng minh được: người sắp đi thắng chắc 7787 thế, thua chắc 6892 thế
+
+---------- ô 6: policy_set = data.make_dataset(games, kind="search_policy", seed=0, mirror=cfg["train_policy"]["mirror"], ----------
+search_policy: 2994 ván | train 101427, val 6297, test 6097 mẫu
+Mốc 'luôn đoán cột 3': độ chính xác trên test = 0.203
+
+   cột  số mẫu train  tỷ lệ
+0    1         10540  0.104
+1    2         15508  0.153
+2    3         20451  0.202
+3    4          8429  0.083
+4    5         20451  0.202
+5    6         15508  0.153
+6    7         10540  0.104
+
+---------- ô 7: train_cfg = cfg["train_policy"] ----------
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+
+Epoch 1/30
+
+793/793 - 10s - 13ms/step - accuracy: 0.4953 - loss: 1.2488 - val_accuracy: 0.5355 - val_loss: 1.1125
+
+Epoch 2/30
+
+793/793 - 10s - 12ms/step - accuracy: 0.5627 - loss: 1.0827 - val_accuracy: 0.5477 - val_loss: 1.0859
+
+Epoch 3/30
+
+793/793 - 8s - 10ms/step - accuracy: 0.5790 - loss: 1.0438 - val_accuracy: 0.5620 - val_loss: 1.0644
+
+Epoch 4/30
+
+793/793 - 10s - 13ms/step - accuracy: 0.5922 - loss: 1.0132 - val_accuracy: 0.5676 - val_loss: 1.0534
+
+Epoch 5/30
+
+793/793 - 8s - 10ms/step - accuracy: 0.6039 - loss: 0.9844 - val_accuracy: 0.5728 - val_loss: 1.0463
+
+Epoch 6/30
+
+793/793 - 10s - 13ms/step - accuracy: 0.6154 - loss: 0.9571 - val_accuracy: 0.5723 - val_loss: 1.0425
+
+Epoch 7/30
+
+793/793 - 10s - 13ms/step - accuracy: 0.6264 - loss: 0.9317 - val_accuracy: 0.5792 - val_loss: 1.0384
+
+Epoch 8/30
+
+793/793 - 10s - 13ms/step - accuracy: 0.6366 - loss: 0.9071 - val_accuracy: 0.5754 - val_loss: 1.0427
+
+Epoch 9/30
+
+793/793 - 10s - 13ms/step - accuracy: 0.6480 - loss: 0.8837 - val_accuracy: 0.5795 - val_loss: 1.0493
+
+Epoch 10/30
+
+793/793 - 8s - 10ms/step - accuracy: 0.6569 - loss: 0.8617 - val_accuracy: 0.5833 - val_loss: 1.0525
+
+Epoch 11/30
+
+793/793 - 10s - 12ms/step - accuracy: 0.6655 - loss: 0.8401 - val_accuracy: 0.5828 - val_loss: 1.0602
+
+Epoch 12/30
+
+793/793 - 8s - 10ms/step - accuracy: 0.6741 - loss: 0.8202 - val_accuracy: 0.5815 - val_loss: 1.0706
+
+Chạy 12 epoch, giữ trọng số epoch 7 (val_loss thấp nhất)
+Huấn luyện 113.3 giây | val acc 0.579 | test acc 0.588 (mốc luôn đoán một cột: 0.203)
+Số tham số của mạng: 350919
+
+---------- ô 8: curve = report["curve"] ----------
+<Figure size 1100x400 with 2 Axes>
+
+---------- ô 9: n_games = ex.n(100, 6) ----------
+cap5 vs cap1: 91-0-9 (thắng-hòa-thua), score 0.910 [0.838, 0.952], thời gian TB 1.0 ms, p95 1.9 ms
+
+cap5 vs cap2: 16-0-84 (thắng-hòa-thua), score 0.160 [0.101, 0.244], thời gian TB 1.0 ms, p95 2.0 ms
+
+cap5 vs cap3: 2-30-68 (thắng-hòa-thua), score 0.170 [0.109, 0.255], thời gian TB 1.8 ms, p95 2.7 ms
+
+  tác tử đối thủ  số ván  thắng  hòa  thua  score      Wilson 95%  TB (ms)  \
+0   cap5    cap1     100     91    0     9   0.91  [0.838, 0.952]      1.0   
+1   cap5    cap2     100     16    0    84   0.16  [0.101, 0.244]      1.0   
+2   cap5    cap3     100      2   30    68   0.17  [0.109, 0.255]      1.8   
+
+   p95 (ms)  xử thua  
+0       1.9        0  
+1       2.0        0  
+2       2.7        0
+
+---------- ô 10: tactics_path = ex.model("tactics.json") ----------
+Độ chính xác chiến thuật của cấp 5: {'win_now': 0.14285714285714285, 'must_block': 0.46153846153846156, 'double_threat': 0.3076923076923077, 'all': 0.3}

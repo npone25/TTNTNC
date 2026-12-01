@@ -1,0 +1,143 @@
+{
+ "run_name": "exps-nb5-cap7_rq3-v1-01",
+ "stt": 7,
+ "phien_ban": "v1",
+ "notebook": "nb5_cap7_rq3.ipynb",
+ "commit": "91e7cb1",
+ "nguoi_viet_code": "Nguyễn Trọng Phúc",
+ "nguoi_chay": "Nguyễn Trọng Phúc",
+ "muc_tieu": "Cấp 7 phiên bản 1: mạng value 3 lớp, chọn mix, ablation, RQ3",
+ "train_value": {
+  "epochs": 30,
+  "batch_size": 128,
+  "learning_rate": 0.0005,
+  "patience": 5,
+  "mirror": true
+ },
+ "mix_pilot": {
+  "mixes": [
+   0.0,
+   0.5
+  ],
+  "games": 40,
+  "seed": 900
+ },
+ "rq3": {
+  "simulations": [
+   50,
+   200,
+   800
+  ],
+  "time_limits": [
+   0.2,
+   0.5,
+   1.0
+  ],
+  "games_per_pair": 200,
+  "opponent": "cap3",
+  "opening_random_moves": 2,
+  "seed": 500
+ },
+ "rq3_ablation": {
+  "mcts_thuan": {
+   "type": "cap7",
+   "params": {
+    "num_simulations": 200,
+    "use_prior": false,
+    "use_value": false
+   }
+  },
+  "them_prior": {
+   "type": "cap7",
+   "prior_model": "files/policy_conn.keras",
+   "params": {
+    "num_simulations": 200,
+    "use_prior": true,
+    "use_value": false
+   }
+  },
+  "them_value": {
+   "type": "cap7",
+   "value_model": "files/value_conn.keras",
+   "params": {
+    "num_simulations": 200,
+    "use_prior": false,
+    "use_value": true,
+    "mix": 0.0
+   }
+  },
+  "day_du": {
+   "type": "cap7",
+   "prior_model": "files/policy_conn.keras",
+   "value_model": "files/value_conn.keras",
+   "params": {
+    "num_simulations": 200,
+    "use_prior": true,
+    "use_value": true,
+    "mix": 0.0
+   }
+  }
+ },
+ "agents": {
+  "random": {
+   "type": "random"
+  },
+  "cap1": {
+   "type": "cap1"
+  },
+  "cap2": {
+   "type": "cap2"
+  },
+  "cap3": {
+   "type": "cap3",
+   "params": {
+    "depth": 3
+   }
+  },
+  "cap4": {
+   "type": "cap4",
+   "params": {
+    "num_simulations": 400,
+    "temperature": 1.4
+   }
+  },
+  "cap5": {
+   "type": "cap5",
+   "model": "files/policy_conn.keras"
+  },
+  "cap6": {
+   "type": "cap6",
+   "model": "files/pg_conn.keras"
+  },
+  "cap7": {
+   "type": "cap7",
+   "prior_model": "files/policy_conn.keras",
+   "value_model": "files/value_conn.keras",
+   "fast_model": "files/policy_conn.keras",
+   "params": {
+    "num_simulations": 200,
+    "c_puct": 1.5,
+    "mix": 0.0,
+    "rollout_depth": 10
+   }
+  }
+ },
+ "thong_so_huan_luyen": {
+  "epochs": 30,
+  "epochs_run": 6,
+  "best_epoch": 1,
+  "patience": 5,
+  "batch_size": 128,
+  "train_seconds": 48.2,
+  "val_loss": 0.7749436497688293,
+  "val_accuracy": 0.6428805589675903,
+  "test_loss": 0.7240358591079712,
+  "test_accuracy": 0.6750043034553528,
+  "n_train": 107629,
+  "n_val": 6096,
+  "n_test": 5797,
+  "mirror": true,
+  "learning_rate": 0.0005
+ },
+ "log_tho_tung_van": []
+}

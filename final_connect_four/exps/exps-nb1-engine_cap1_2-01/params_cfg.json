@@ -1,0 +1,59 @@
+{
+ "run_name": "exps-nb1-engine_cap1_2-01",
+ "stt": 1,
+ "phien_ban": "chung",
+ "notebook": "nb1_engine_cap1_2.ipynb",
+ "commit": "8c10805",
+ "nguoi_viet_code": "Phạm Thiên Phúc (cấp 1-2), Nguyễn Trọng Phúc (engine)",
+ "nguoi_chay": "Nguyễn Trọng Phúc",
+ "muc_tieu": "Kiểm thử engine (perft), cấp 1 và cấp 2, thống kê luật cấp 2",
+ "seed": 2026,
+ "agents": {
+  "random": {
+   "type": "random"
+  },
+  "cap1": {
+   "type": "cap1"
+  },
+  "cap2": {
+   "type": "cap2"
+  },
+  "cap3": {
+   "type": "cap3",
+   "params": {
+    "depth": 3
+   }
+  },
+  "cap4": {
+   "type": "cap4",
+   "params": {
+    "num_simulations": 400,
+    "temperature": 1.4
+   }
+  },
+  "cap5": {
+   "type": "cap5",
+   "model": "files/policy_conn.keras"
+  },
+  "cap6": {
+   "type": "cap6",
+   "model": "files/pg_conn.keras"
+  },
+  "cap7": {
+   "type": "cap7",
+   "prior_model": "files/policy_conn.keras",
+   "value_model": "files/value_conn.keras",
+   "fast_model": "files/policy_conn.keras",
+   "params": {
+    "num_simulations": 200,
+    "c_puct": 0.5,
+    "mix": 0.0,
+    "rollout_depth": 10,
+    "win_check": true
+   }
+  }
+ },
+ "log_tho_tung_van": [
+  "results/logs/nb1_cap1_2.jsonl"
+ ]
+}

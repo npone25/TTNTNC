@@ -1,0 +1,12 @@
+{
+ "checkpoint_chon": "gd2_lo1000",
+ "score_chon_voi_cap5": 0.8,
+ "rq2_cap6_dau_cap5": 0.74,
+ "ci95": [
+  0.68,
+  0.8
+ ],
+ "cap6_dau_cap3": 0.035,
+ "cap5_dau_cap3": 0.2,
+ "chien_thuat": 0.325
+}

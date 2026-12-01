@@ -1,0 +1,16 @@
+{
+ "value_test_acc": 0.675,
+ "mix0_dau_mix05": 0.375,
+ "ablation_thuan_prior_value_day_du": [
+  0.16,
+  0.4,
+  0.32,
+  0.32
+ ],
+ "rq3_mo_phong_50_200_800": [
+  0.61,
+  0.22,
+  0.35
+ ],
+ "dau_cap5": 0.877
+}

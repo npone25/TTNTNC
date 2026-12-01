@@ -1,0 +1,101 @@
+---------- ô 1: # QUICK = True: chạy thử vài ván, vài epoch để kiểm tra code (ghi vào thư mục con thu_nhanh/) ----------
+Chế độ: chạy thật. Log: results/logs\ | Hình: results\figures\ | Mô hình: files\
+Cấu hình máy: {'system': 'Windows', 'release': '11', 'processor': 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel', 'cpu_count': 16, 'python': '3.13.5'}
+
+---------- ô 2: paths = [] ----------
+Số ván: 3000
+value: 3000 ván | train 107629, val 6096, test 5797 mẫu
+Nhãn train [hòa, người sắp đi thắng, người sắp đi thua]: [13326, 48379, 45924]
+Mốc 'luôn đoán nhãn nhiều nhất': độ chính xác trên test = 0.440
+
+---------- ô 3: value_cfg = cfg["train_value"] ----------
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+Epoch 1/30
+841/841 - 11s - 13ms/step - accuracy: 0.6275 - loss: 0.7885 - val_accuracy: 0.6429 - val_loss: 0.7749
+Epoch 2/30
+841/841 - 7s - 9ms/step - accuracy: 0.7153 - loss: 0.6362 - val_accuracy: 0.6493 - val_loss: 0.7779
+Epoch 3/30
+841/841 - 7s - 9ms/step - accuracy: 0.7607 - loss: 0.5508 - val_accuracy: 0.6465 - val_loss: 0.8223
+Epoch 4/30
+841/841 - 8s - 9ms/step - accuracy: 0.7924 - loss: 0.4864 - val_accuracy: 0.6542 - val_loss: 0.8614
+Epoch 5/30
+841/841 - 7s - 9ms/step - accuracy: 0.8131 - loss: 0.4371 - val_accuracy: 0.6534 - val_loss: 0.9018
+Epoch 6/30
+841/841 - 7s - 9ms/step - accuracy: 0.8297 - loss: 0.3992 - val_accuracy: 0.6562 - val_loss: 0.9513
+Chạy 6 epoch, giữ trọng số epoch 1 (val_loss thấp nhất)
+Huấn luyện 48.2 giây | val acc 0.643 | test acc 0.675 (mốc: 0.440)
+Số tham số của mạng value: 350659
+
+---------- ô 4: curve = value_report["curve"] ----------
+<Figure size 1100x400 with 2 Axes>
+
+---------- ô 5: pilot_cfg = cfg["mix_pilot"] ----------
+cap7_mix0.0 vs cap7_mix0.5: 13-4-23 (thắng-hòa-thua), score 0.375 [0.242, 0.530], thời gian TB 390.7 ms, p95 659.8 ms
+Thời gian TB mỗi nước: cap7_mix0.0 391 ms, cap7_mix0.5 2017 ms
+Kết luận: chọn mix = 0.0 (không thua rõ rệt và nhanh hơn).
+Giá trị mix trong config.yaml: 0.5
+NHỚ: sửa agents.cap7.params.mix thành 0.0 trong config.yaml trước khi chạy nb6.
+
+---------- ô 6: rq3_cfg = cfg["rq3"] ----------
+mcts_thuan vs cap3: 29-6-165 (thắng-hòa-thua), score 0.160 [0.116, 0.217], thời gian TB 36.7 ms, p95 85.9 ms
+them_prior vs cap3: 76-8-116 (thắng-hòa-thua), score 0.400 [0.335, 0.469], thời gian TB 219.4 ms, p95 397.2 ms
+them_value vs cap3: 57-13-130 (thắng-hòa-thua), score 0.318 [0.257, 0.385], thời gian TB 128.1 ms, p95 202.1 ms
+day_du vs cap3: 50-28-122 (thắng-hòa-thua), score 0.320 [0.259, 0.388], thời gian TB 342.8 ms, p95 681.7 ms
+
+       tác tử đối thủ  số ván  thắng  hòa  thua  score      Wilson 95%  \
+0  mcts_thuan    cap3     200     29    6   165  0.160  [0.116, 0.217]   
+1  them_prior    cap3     200     76    8   116  0.400  [0.335, 0.469]   
+2  them_value    cap3     200     57   13   130  0.318  [0.257, 0.385]   
+3      day_du    cap3     200     50   28   122  0.320  [0.259, 0.388]   
+
+   TB (ms)  p95 (ms)  xử thua  
+0     36.7      85.9        0  
+1    219.4     397.2        0  
+2    128.1     202.1        0  
+3    342.8     681.7        0
+
+---------- ô 7: sim_list = rq3_cfg["simulations"] if not QUICK else [20, 50] ----------
+cap7_50mp vs cap4_50mp: 121-1-78 (thắng-hòa-thua), score 0.608 [0.538, 0.673], thời gian TB 135.4 ms, p95 186.6 ms | chạy mất 233 giây
+cap7_200mp vs cap4_200mp: 42-3-155 (thắng-hòa-thua), score 0.217 [0.166, 0.280], thời gian TB 440.0 ms, p95 633.0 ms | chạy mất 654 giây
+cap7_800mp vs cap4_800mp: 68-2-130 (thắng-hòa-thua), score 0.345 [0.283, 0.413], thời gian TB 1613.6 ms, p95 2691.4 ms | chạy mất 3652 giây
+
+       tác tử  mô phỏng/nước     đối thủ  số ván  thắng  hòa  thua  score  \
+0   cap7_50mp             50   cap4_50mp     200    121    1    78  0.608   
+1  cap7_200mp            200  cap4_200mp     200     42    3   155  0.217   
+2  cap7_800mp            800  cap4_800mp     200     68    2   130  0.345   
+
+       Wilson 95%  TB (ms)  p95 (ms)  xử thua  
+0  [0.538, 0.673]    135.4     186.6        0  
+1  [0.166, 0.280]    440.0     633.0        0  
+2  [0.283, 0.413]   1613.6    2691.4        0
+
+---------- ô 8: time_limits = rq3_cfg["time_limits"] if not QUICK else [0.05, 0.1] ----------
+cap7_0.2s vs cap4_0.2s: 65-2-133 (thắng-hòa-thua), score 0.330 [0.269, 0.398], thời gian TB 200.8 ms, p95 203.5 ms | chạy mất 827 giây
+cap7_0.5s vs cap4_0.5s: 36-0-164 (thắng-hòa-thua), score 0.180 [0.133, 0.239], thời gian TB 501.8 ms, p95 503.7 ms | chạy mất 1435 giây
+cap7_1.0s vs cap4_1.0s: 48-0-152 (thắng-hòa-thua), score 0.240 [0.186, 0.304], thời gian TB 989.8 ms, p95 1004.1 ms | chạy mất 3725 giây
+
+      tác tử    đối thủ  số ván  thắng  hòa  thua  score      Wilson 95%  \
+0  cap7_0.2s  cap4_0.2s     200     65    2   133   0.33  [0.269, 0.398]   
+1  cap7_0.5s  cap4_0.5s     200     36    0   164   0.18  [0.133, 0.239]   
+2  cap7_1.0s  cap4_1.0s     200     48    0   152   0.24  [0.186, 0.304]   
+
+   TB (ms)  p95 (ms)  xử thua  giây/nước  mô phỏng TB cấp 7  mô phỏng TB cấp 4  
+0    200.8     203.5        0        0.2         292.073421         968.649182  
+1    501.8     503.7        0        0.5         915.154454        3090.690247  
+2    989.8    1004.1        0        1.0        2074.112912        5896.966369
+
+---------- ô 9: fig, axes = plt.subplots(1, 2, figsize=(12, 4.2)) ----------
+<Figure size 1200x420 with 2 Axes>
+
+---------- ô 10: log_path = ex.log("nb5_rq3_cap5.jsonl") ----------
+cap7 vs cap5: 161-29-10 (thắng-hòa-thua), score 0.877 [0.825, 0.916], thời gian TB 475.9 ms, p95 775.9 ms
+
+---------- ô 11: tactics_path = ex.model("tactics.json") ----------
+       tác tử  win_now  must_block  double_threat    all
+0        cap4    1.000       1.000          1.000  1.000
+1        cap5    0.143       0.462          0.308  0.300
+2        cap7    1.000       0.846          0.462  0.775
+3  mcts_thuan    1.000       1.000          0.846  0.950
+4  them_prior    0.929       0.769          0.615  0.775
+5  them_value    1.000       1.000          0.923  0.975
+6      day_du    1.000       0.846          0.462  0.775

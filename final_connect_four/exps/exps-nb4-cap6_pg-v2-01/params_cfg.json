@@ -1,0 +1,99 @@
+{
+ "run_name": "exps-nb4-cap6_pg-v2-01",
+ "stt": 11,
+ "phien_ban": "v2",
+ "notebook": "nb4_cap6_rq2.ipynb",
+ "commit": "fd5d776",
+ "nguoi_viet_code": "Trần Quỳnh Hương",
+ "nguoi_chay": "Nguyễn Trọng Phúc",
+ "muc_tieu": "Cấp 6 phiên bản 2: khởi tạo từ cấp 5, chọn checkpoint bằng ván riêng; RQ2",
+ "train_pg": {
+  "init_from_cap5": true,
+  "stage1_batches": 1500,
+  "stage2_batches": 1500,
+  "games_per_batch": 10,
+  "gamma": 0.95,
+  "learning_rate": 5e-05,
+  "pool_size": 5,
+  "eval_every": 100,
+  "checkpoint_every": 250,
+  "select_games": 100,
+  "select_seed": 5000,
+  "seed": 2026
+ },
+ "rq2": {
+  "opponents": [
+   "cap1",
+   "cap2",
+   "cap3",
+   "cap4"
+  ],
+  "games_per_pair": 200,
+  "opening_random_moves": 2,
+  "seed": 400
+ },
+ "thong_so_huan_luyen": {
+  "games_per_batch": 10,
+  "gamma": 0.95,
+  "learning_rate": 5e-05,
+  "pool_size": 5,
+  "selected_checkpoint": "gd2_lo1000.keras",
+  "selection": [
+   {
+    "checkpoint": "gd1_lo0250.keras",
+    "score đấu cấp 5": 0.54
+   },
+   {
+    "checkpoint": "gd1_lo0500.keras",
+    "score đấu cấp 5": 0.62
+   },
+   {
+    "checkpoint": "gd1_lo0750.keras",
+    "score đấu cấp 5": 0.635
+   },
+   {
+    "checkpoint": "gd1_lo1000.keras",
+    "score đấu cấp 5": 0.61
+   },
+   {
+    "checkpoint": "gd1_lo1250.keras",
+    "score đấu cấp 5": 0.645
+   },
+   {
+    "checkpoint": "gd1_lo1500.keras",
+    "score đấu cấp 5": 0.645
+   },
+   {
+    "checkpoint": "gd2_lo0250.keras",
+    "score đấu cấp 5": 0.68
+   },
+   {
+    "checkpoint": "gd2_lo0500.keras",
+    "score đấu cấp 5": 0.655
+   },
+   {
+    "checkpoint": "gd2_lo0750.keras",
+    "score đấu cấp 5": 0.76
+   },
+   {
+    "checkpoint": "gd2_lo1000.keras",
+    "score đấu cấp 5": 0.8
+   },
+   {
+    "checkpoint": "gd2_lo1250.keras",
+    "score đấu cấp 5": 0.76
+   },
+   {
+    "checkpoint": "gd2_lo1500.keras",
+    "score đấu cấp 5": 0.79
+   },
+   {
+    "checkpoint": "pg_conn.keras",
+    "score đấu cấp 5": 0.79
+   }
+  ]
+ },
+ "log_tho_tung_van": [
+  "results/logs/nb4_rq2.jsonl"
+ ]
+}
