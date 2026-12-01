@@ -1,0 +1,27 @@
+{
+ "run_name": "exps-nb8-phan_tich_van_thang-v2-01",
+ "stt": 16,
+ "phien_ban": "v2",
+ "notebook": "phan_tich_van_thang.py",
+ "commit": "chưa commit",
+ "nguoi_viet_code": "Nguyễn Trọng Phúc",
+ "nguoi_chay": "Nguyễn Trọng Phúc",
+ "muc_tieu": "Phân tích 4.026 ván thắng của giải v2: cột giữa, hướng thắng, thế đôi, thế mở đầu, độ đa dạng",
+ "tournament": {
+  "agents": [
+   "cap1",
+   "cap2",
+   "cap3",
+   "cap4",
+   "cap5",
+   "cap6",
+   "cap7"
+  ],
+  "games_per_pair": 200,
+  "seed": 0,
+  "opening_random_moves": 2
+ },
+ "log_tho_tung_van": [
+  "results/logs/nb6_giai_dau.jsonl"
+ ]
+}

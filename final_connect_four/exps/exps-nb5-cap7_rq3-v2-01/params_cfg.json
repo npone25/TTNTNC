@@ -1,0 +1,54 @@
+{
+ "run_name": "exps-nb5-cap7_rq3-v2-01",
+ "stt": 12,
+ "phien_ban": "v2",
+ "notebook": "nb5_cap7_rq3.ipynb",
+ "commit": "0cc4bdc",
+ "nguoi_viet_code": "Nguyễn Trọng Phúc",
+ "nguoi_chay": "Nguyễn Trọng Phúc",
+ "muc_tieu": "Cấp 7 phiên bản 2, lần 1 (dừng giữa chừng): mạng value 3 lớp học kết quả ván",
+ "train_value": {
+  "epochs": 30,
+  "batch_size": 128,
+  "learning_rate": 0.0005,
+  "patience": 5,
+  "mirror": true,
+  "target": "search_score",
+  "self_play_games": 3000,
+  "self_play_random_prob": 0.1,
+  "self_play_seed": 7
+ },
+ "cap7_pilot": {
+  "c_puct": [
+   0.5,
+   0.7,
+   1.0,
+   1.5
+  ],
+  "opponent": "cap4",
+  "games": 60,
+  "opening_random_moves": 2,
+  "seed": 900
+ },
+ "thong_so_huan_luyen": {
+  "epochs": 30,
+  "epochs_run": 7,
+  "best_epoch": 2,
+  "patience": 5,
+  "batch_size": 128,
+  "train_seconds": 26.3,
+  "val_loss": 0.753641664981842,
+  "val_accuracy": 0.6686351895332336,
+  "test_loss": 0.6860294938087463,
+  "test_accuracy": 0.6900120973587036,
+  "n_train": 107595,
+  "n_val": 6096,
+  "n_test": 5797,
+  "mirror": true,
+  "learning_rate": 0.0005,
+  "kind": "search_value",
+  "labels_replaced": 196
+ },
+ "log_tho_tung_van": [],
+ "ghi_chu_notebook": "Lần chạy dừng giữa chừng; notebook ở commit 0cc4bdc không có output. Số liệu lấy từ log thô, bảng và file .json của mô hình trong thư mục này."
+}

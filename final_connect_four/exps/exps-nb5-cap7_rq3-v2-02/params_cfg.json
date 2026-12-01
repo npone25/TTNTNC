@@ -1,0 +1,205 @@
+{
+ "run_name": "exps-nb5-cap7_rq3-v2-02",
+ "stt": 13,
+ "phien_ban": "v2",
+ "notebook": "nb5_cap7_rq3.ipynb",
+ "commit": "e7e0da3",
+ "nguoi_viet_code": "Nguyễn Trọng Phúc",
+ "nguoi_chay": "Nguyễn Trọng Phúc",
+ "muc_tieu": "Cấp 7 phiên bản 2, lần 2: value hồi quy điểm Alpha-Beta, thêm thế tự chơi, win_check, dò c_puct; ablation, RQ3",
+ "train_value": {
+  "epochs": 30,
+  "batch_size": 128,
+  "learning_rate": 0.0005,
+  "patience": 5,
+  "mirror": true,
+  "target": "search_score",
+  "self_play_games": 3000,
+  "self_play_random_prob": 0.1,
+  "self_play_seed": 7
+ },
+ "cap7_pilot": {
+  "c_puct": [
+   0.5,
+   0.7,
+   1.0,
+   1.5
+  ],
+  "opponent": "cap4",
+  "games": 60,
+  "opening_random_moves": 2,
+  "seed": 900
+ },
+ "rq3": {
+  "simulations": [
+   50,
+   200,
+   800
+  ],
+  "time_limits": [
+   0.2,
+   0.5,
+   1.0
+  ],
+  "games_per_pair": 200,
+  "opponent": "cap3",
+  "opening_random_moves": 2,
+  "seed": 500
+ },
+ "rq3_ablation": {
+  "mcts_thuan": {
+   "type": "cap7",
+   "params": {
+    "num_simulations": 200,
+    "use_prior": false,
+    "use_value": false,
+    "win_check": true
+   }
+  },
+  "them_prior": {
+   "type": "cap7",
+   "prior_model": "files/policy_conn.keras",
+   "params": {
+    "num_simulations": 200,
+    "use_prior": true,
+    "use_value": false,
+    "win_check": true
+   }
+  },
+  "them_value": {
+   "type": "cap7",
+   "value_model": "files/value_conn.keras",
+   "params": {
+    "num_simulations": 200,
+    "use_prior": false,
+    "use_value": true,
+    "mix": 0.0,
+    "win_check": true
+   }
+  },
+  "day_du": {
+   "type": "cap7",
+   "prior_model": "files/policy_conn.keras",
+   "value_model": "files/value_conn.keras",
+   "params": {
+    "num_simulations": 200,
+    "use_prior": true,
+    "use_value": true,
+    "mix": 0.0,
+    "win_check": true
+   }
+  }
+ },
+ "agents": {
+  "random": {
+   "type": "random"
+  },
+  "cap1": {
+   "type": "cap1"
+  },
+  "cap2": {
+   "type": "cap2"
+  },
+  "cap3": {
+   "type": "cap3",
+   "params": {
+    "depth": 3
+   }
+  },
+  "cap4": {
+   "type": "cap4",
+   "params": {
+    "num_simulations": 400,
+    "temperature": 1.4
+   }
+  },
+  "cap5": {
+   "type": "cap5",
+   "model": "files/policy_conn.keras"
+  },
+  "cap6": {
+   "type": "cap6",
+   "model": "files/pg_conn.keras"
+  },
+  "cap7": {
+   "type": "cap7",
+   "prior_model": "files/policy_conn.keras",
+   "value_model": "files/value_conn.keras",
+   "fast_model": "files/policy_conn.keras",
+   "params": {
+    "num_simulations": 200,
+    "c_puct": 0.5,
+    "mix": 0.0,
+    "rollout_depth": 10,
+    "win_check": true
+   }
+  }
+ },
+ "thong_so_huan_luyen": {
+  "epochs": 30,
+  "epochs_run": 10,
+  "best_epoch": 5,
+  "patience": 5,
+  "batch_size": 128,
+  "train_seconds": 188.5,
+  "val_loss": 0.17014746367931366,
+  "val_mae": 0.27343273162841797,
+  "test_loss": 0.1613854020833969,
+  "test_mae": 0.2671523094177246,
+  "n_train": 184753,
+  "n_val": 11051,
+  "n_test": 11254,
+  "mirror": true,
+  "learning_rate": 0.0005,
+  "kind": "search_score",
+  "labels_replaced": null,
+  "score_scale": 10,
+  "score_scale_errors": {
+   "1": 0.8622044099049131,
+   "2": 0.8543967298755949,
+   "5": 0.8387249564354382,
+   "10": 0.8355247180661849,
+   "20": 0.881149735298386,
+   "50": 1.07283452619439,
+   "100": 1.2491147585458102
+  },
+  "baseline_test_mse": 0.3361579179763794,
+  "baseline_test_mae": 0.4372102916240692
+ },
+ "du_lieu": {
+  "files/tu_choi_cap5.p.json": {
+   "n_games": 3000,
+   "random_prob": 0.1,
+   "seed": 7,
+   "seconds": 57.0,
+   "machine": {
+    "system": "Windows",
+    "release": "11",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 16,
+    "python": "3.13.5"
+   }
+  },
+  "files/nhan_alphabeta_tu_choi.p.json": {
+   "depth": 5,
+   "processes": 14,
+   "n_positions": 53845,
+   "machine": {
+    "system": "Windows",
+    "release": "11",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "cpu_count": 16,
+    "python": "3.13.5"
+   },
+   "n_done": 53845,
+   "seconds": 2174.2
+  }
+ },
+ "log_tho_tung_van": [
+  "results/logs/nb5_ablation_cap7.jsonl",
+  "results/logs/nb5_chon_c_puct.jsonl",
+  "results/logs/nb5_rq3_cap5.jsonl",
+  "results/logs/nb5_rq3_mo_phong.jsonl",
+  "results/logs/nb5_rq3_thoi_gian.jsonl"
+ ]
+}

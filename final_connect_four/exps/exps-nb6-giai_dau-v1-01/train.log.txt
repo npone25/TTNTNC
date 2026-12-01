@@ -1,0 +1,148 @@
+---------- ô 1: # QUICK = True: chạy thử vài ván, vài epoch để kiểm tra code (ghi vào thư mục con thu_nhanh/) ----------
+Chế độ: chạy thật. Log: results/logs\ | Hình: results\figures\ | Mô hình: files\
+Cấu hình máy: {'system': 'Windows', 'release': '11', 'processor': 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel', 'cpu_count': 16, 'python': '3.13.5'}
+
+---------- ô 2: tour_cfg = cfg["tournament"] ----------
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+
+Giải đấu chạy mất 5202 giây
+
+   tác tử đối thủ  số ván  thắng  hòa  thua  score      Wilson 95%  TB (ms)  \
+0    cap1    cap2     200      1    0   199  0.005  [0.001, 0.028]      0.0   
+1    cap1    cap3     200      0    0   200  0.000  [0.000, 0.019]      0.0   
+2    cap1    cap4     200      0    0   200  0.000  [0.000, 0.019]      0.0   
+3    cap1    cap5     200     37    0   163  0.185  [0.137, 0.245]      0.0   
+4    cap1    cap6     200     32    0   168  0.160  [0.116, 0.217]      0.0   
+5    cap1    cap7     200      7    0   193  0.035  [0.017, 0.070]      0.0   
+6    cap2    cap3     200      8    2   190  0.045  [0.024, 0.083]      2.0   
+7    cap2    cap4     200     14    5   181  0.083  [0.052, 0.129]      1.9   
+8    cap2    cap5     200    181    1    18  0.907  [0.859, 0.940]      1.4   
+9    cap2    cap6     200    199    0     1  0.995  [0.972, 0.999]      1.5   
+10   cap2    cap7     200     69    5   126  0.357  [0.294, 0.426]      1.6   
+11   cap3    cap4     200    133    2    65  0.670  [0.602, 0.731]     35.5   
+12   cap3    cap5     200    156   23    21  0.838  [0.780, 0.882]     29.9   
+13   cap3    cap6     200    200    0     0  1.000  [0.981, 1.000]     40.9   
+14   cap3    cap7     200    117   19    64  0.632  [0.564, 0.696]     26.0   
+15   cap4    cap5     200    182    0    18  0.910  [0.862, 0.942]     38.2   
+16   cap4    cap6     200    200    0     0  1.000  [0.981, 1.000]     39.7   
+17   cap4    cap7     200    114    3    83  0.578  [0.508, 0.644]     59.7   
+18   cap5    cap6     200    169    0    31  0.845  [0.788, 0.889]      1.7   
+19   cap5    cap7     200     12   25   163  0.122  [0.084, 0.175]      1.6   
+20   cap6    cap7     200      5    0   195  0.025  [0.011, 0.057]      1.9   
+
+    p95 (ms)  xử thua  
+0        0.0        0  
+1        0.0        0  
+2        0.0        0  
+3        0.0        0  
+4        0.0        0  
+5        0.0        0  
+6        5.2        0  
+7        4.9        0  
+8        3.9        0  
+9        4.0        0  
+10       3.7        0  
+11      82.6        0  
+12      72.9        0  
+13     104.4        0  
+14      68.0        0  
+15      71.4        0  
+16      75.2        0  
+17     142.7        0  
+18       3.0        0  
+19       2.5        0  
+20       3.0        0
+
+---------- ô 3: matrix_df = matrix_table(matrix, names) ----------
+       Cấp 1  Cấp 2  Cấp 3  Cấp 4  Cấp 5  Cấp 6  Cấp 7
+Cấp 1    NaN  0.005  0.000  0.000  0.185  0.160  0.035
+Cấp 2  0.995    NaN  0.045  0.083  0.907  0.995  0.357
+Cấp 3  1.000  0.955    NaN  0.670  0.838  1.000  0.632
+Cấp 4  1.000  0.917  0.330    NaN  0.910  1.000  0.578
+Cấp 5  0.815  0.093  0.162  0.090    NaN  0.845  0.122
+Cấp 6  0.840  0.005  0.000  0.000  0.155    NaN  0.025
+Cấp 7  0.965  0.643  0.368  0.422  0.877  0.975    NaN
+<Figure size 900x745 with 2 Axes>
+
+---------- ô 4: # Xếp hạng theo score trung bình khi gặp 6 cấp còn lại ----------
+  tác tử  score TB
+1  Cấp 3     0.849
+2  Cấp 4     0.789
+3  Cấp 7     0.708
+4  Cấp 2     0.564
+5  Cấp 5     0.355
+6  Cấp 6     0.171
+7  Cấp 1     0.064
+
+---------- ô 5: records = read_log(log_path) ----------
+Toàn giải: {'games': 4200, 'red_win_rate': 0.5159523809523809, 'draw_rate': 0.02023809523809524, 'yellow_win_rate': 0.4638095238095238}
+
+  tác tử  score TB khi cầm đỏ  score TB khi cầm vàng
+0  Cấp 1                0.078                  0.050
+1  Cấp 2                0.589                  0.538
+2  Cấp 3                0.884                  0.814
+3  Cấp 4                0.813                  0.765
+4  Cấp 5                0.374                  0.335
+5  Cấp 6                0.183                  0.158
+6  Cấp 7                0.760                  0.657
+
+---------- ô 6: def all_records_of(agent_name): ----------
+  tác tử  TB (ms)  p95 (ms)   số nút TB  số mô phỏng TB  mô hình (MB)  \
+0  Cấp 1      0.0       0.0         NaN             NaN           NaN   
+1  Cấp 2      2.0       4.5         NaN             NaN           NaN   
+2  Cấp 3     37.3      80.7  490.300945             NaN           NaN   
+3  Cấp 4     47.2      97.7         NaN      396.350157           NaN   
+4  Cấp 5      1.4       2.3         NaN             NaN          4.24   
+5  Cấp 6      1.8       3.0         NaN             NaN          5.66   
+6  Cấp 7    360.0     707.8         NaN      196.570057          8.48   
+
+   huấn luyện (giây)  
+0                NaN  
+1                NaN  
+2                NaN  
+3                NaN  
+4               40.6  
+5              951.3  
+6               88.8
+
+---------- ô 7: # Bộ nhớ của tiến trình notebook sau khi đã nạp đủ 7 tác tử (cần thư viện psutil) ----------
+RAM tiến trình: 546 MB
+
+---------- ô 8: positions = tactics.load_tactics(ex.model("tactics.json")) ----------
+  tác tử  win_now  must_block  double_threat    all
+0  Cấp 1    0.214       0.154          0.385  0.250
+1  Cấp 2    1.000       1.000          1.000  1.000
+2  Cấp 3    1.000       1.000          1.000  1.000
+3  Cấp 4    1.000       1.000          1.000  1.000
+4  Cấp 5    0.143       0.462          0.308  0.300
+5  Cấp 6    0.214       0.231          0.000  0.150
+6  Cấp 7    1.000       0.846          0.462  0.775
+
+---------- ô 9: x = np.arange(len(names)) ----------
+<Figure size 900x420 with 1 Axes>
+
+---------- ô 10: code_by_label = {} ----------
+Ván Cấp 3 thua:
+Đỏ: cap3, vàng: cap2, người thắng: yellow, số nước: 36
+Các nước: [3, 4, 4, 3, 3, 6, 4, 5, 7, 3, 4, 4, 4, 6, 6, 3, 6, 2, 2, 1, 2, 3, 1, 1, 2, 2, 6, 6, 2, 7, 7, 7, 7, 7, 1, 1]
+. X O X . O O
+O O O O . X X
+X X O X . X O
+O X X X . X X
+X X O X . O O
+O O X O O O X
+1 2 3 4 5 6 7
+
+Ván giữa hai cấp đứng đầu (Cấp 3 và Cấp 4):
+Đỏ: cap3, vàng: cap4, người thắng: yellow, số nước: 32
+Các nước: [7, 4, 4, 3, 2, 5, 6, 5, 4, 5, 5, 3, 3, 5, 3, 4, 3, 3, 4, 7, 4, 1, 5, 1, 1, 1, 1, 1, 7, 7, 6, 6]
+O . O X X . .
+X . X X O . .
+O . X O X . O
+X . X X O O X
+O . O X O X O
+O X O O O X X
+1 2 3 4 5 6 7
+
+---------- ô 11: # Thế cờ chiến thuật mà cấp đứng đầu chọn sai (nếu có) ----------
+Tổng số thế chọn sai: 0 / 40

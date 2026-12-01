@@ -1,0 +1,45 @@
+{
+ "run_name": "exps-nb3-cap5_policy-v1-02",
+ "stt": 4,
+ "phien_ban": "v1",
+ "notebook": "nb3_cap5_policy.ipynb",
+ "commit": "21ec1dc",
+ "nguoi_viet_code": "Trần Quỳnh Hương",
+ "nguoi_chay": "Nguyễn Trọng Phúc",
+ "muc_tieu": "Cấp 5 phiên bản 1, lần 2: dừng sớm theo val_loss, lật gương",
+ "data": {
+  "games_per_machine": 1000,
+  "minimax_depth": 3,
+  "mcts_simulations": 1000,
+  "seeds": {
+   "phuc": 1,
+   "huong": 2,
+   "thienphuc": 3
+  }
+ },
+ "train_policy": {
+  "epochs": 30,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "patience": 5,
+  "mirror": true
+ },
+ "thong_so_huan_luyen": {
+  "epochs": 30,
+  "epochs_run": 10,
+  "best_epoch": 5,
+  "patience": 5,
+  "batch_size": 128,
+  "train_seconds": 40.6,
+  "val_loss": 1.1923664808273315,
+  "val_accuracy": 0.5062388777732849,
+  "test_loss": 1.2182663679122925,
+  "test_accuracy": 0.5049470067024231,
+  "n_train": 50628,
+  "n_val": 2805,
+  "n_test": 2830,
+  "mirror": true,
+  "learning_rate": 0.001
+ },
+ "log_tho_tung_van": []
+}

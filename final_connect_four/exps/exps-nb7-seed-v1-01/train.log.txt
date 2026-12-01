@@ -1,0 +1,41 @@
+---------- ô 1: # QUICK = True: chạy thử vài ván, vài epoch để kiểm tra code (ghi vào thư mục con thu_nhanh/) ----------
+Chế độ: chạy thật. Log: results/logs\ | Hình: results\figures\ | Mô hình: files\
+Cấu hình máy: {'system': 'Windows', 'release': '11', 'processor': 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel', 'cpu_count': 16, 'python': '3.13.5'}
+
+---------- ô 2: paths = [] ----------
+Số ván: 3000
+
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+
+xong seed 0
+
+xong seed 1
+
+xong seed 2
+test acc: trung bình 0.503, độ lệch chuẩn 0.003
+
+   seed  epoch giữ lại  val acc  test acc  val loss
+0     0              5    0.506     0.505     1.192
+1     1              4    0.508     0.504     1.241
+2     2              4    0.498     0.499     1.206
+
+---------- ô 3: n_games = ex.n(100, 4) ----------
+cap4_seed700 vs cap3_seed700: 37-3-60 (thắng-hòa-thua), score 0.385 [0.296, 0.483], thời gian TB 86.4 ms, p95 152.7 ms
+
+cap4_seed701 vs cap3_seed701: 36-0-64 (thắng-hòa-thua), score 0.360 [0.273, 0.458], thời gian TB 92.9 ms, p95 150.0 ms
+
+cap4_seed702 vs cap3_seed702: 25-0-75 (thắng-hòa-thua), score 0.250 [0.175, 0.343], thời gian TB 93.4 ms, p95 150.9 ms
+score cấp 4: trung bình 0.332, độ lệch chuẩn 0.072
+
+   seed        tác tử       đối thủ  số ván  thắng  hòa  thua  score  \
+0   700  cap4_seed700  cap3_seed700     100     37    3    60  0.385   
+1   701  cap4_seed701  cap3_seed701     100     36    0    64  0.360   
+2   702  cap4_seed702  cap3_seed702     100     25    0    75  0.250   
+
+       Wilson 95%  TB (ms)  p95 (ms)  xử thua  
+0  [0.296, 0.483]     86.4     152.7        0  
+1  [0.273, 0.458]     92.9     150.0        0  
+2  [0.175, 0.343]     93.4     150.9        0
+
+---------- ô 4: fig, ax = plt.subplots(figsize=(6, 4)) ----------
+<Figure size 600x400 with 1 Axes>

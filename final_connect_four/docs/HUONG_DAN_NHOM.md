@@ -39,6 +39,7 @@ Viết tắt: **P** = Nguyễn Trọng Phúc, **H** = Trần Quỳnh Hương, **
 - `config.yaml`: mọi tham số thí nghiệm (độ sâu, số mô phỏng, thời gian mỗi nước, số ván, seed). Không ghi cứng tham số trong notebook.
 - `files/`: mô hình đã huấn luyện `.keras` (đẩy lên git) và dữ liệu ván cờ thô `.p`, `.npz` (không đẩy, tạo lại được).
 - `results/logs/`: log thô từng ván đấu (đẩy lên git, đề bắt buộc nộp). `results/figures/`: hình cho báo cáo.
+- `exps/`: quản lý kết quả thí nghiệm theo mẫu của thầy: mỗi lần chạy một thư mục `exps-<notebook>-<nội dung>-<phiên bản>-<số>` (tham số, log, đường cong học, số liệu, mô hình, notebook đã chạy). Chạy xong một thí nghiệm thì tạo thư mục mới và thêm một dòng vào nhật ký thí nghiệm (xem `exps/README.md`).
 - `docs/`: file hướng dẫn này, `bao_cao/`, `slide/`, `poster/`.
 - `tham_khao_sach/`: bản gốc mã sách để đối chiếu.
 - `README.md`: hướng dẫn cho người chấm (cài đặt, huấn luyện, đánh giá, demo).

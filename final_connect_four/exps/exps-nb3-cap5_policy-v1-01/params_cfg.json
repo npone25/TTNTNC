@@ -1,0 +1,42 @@
+{
+ "run_name": "exps-nb3-cap5_policy-v1-01",
+ "stt": 3,
+ "phien_ban": "v1",
+ "notebook": "nb3_cap5_policy.ipynb",
+ "commit": "21ec1dc",
+ "nguoi_viet_code": "Trần Quỳnh Hương",
+ "nguoi_chay": "Nguyễn Trọng Phúc",
+ "muc_tieu": "Cấp 5 phiên bản 1, lần 1: học nước của bên thắng, 30 epoch không dừng sớm",
+ "data": {
+  "games_per_machine": 1000,
+  "minimax_depth": 3,
+  "mcts_simulations": 1000,
+  "seeds": {
+   "phuc": 1,
+   "huong": 2,
+   "thienphuc": 3
+  }
+ },
+ "train_policy": {
+  "epochs": 30,
+  "batch_size": 128,
+  "learning_rate": 0.001,
+  "patience": 5,
+  "mirror": true
+ },
+ "thong_so_huan_luyen": {
+  "epochs": 30,
+  "batch_size": 128,
+  "train_seconds": 68.6,
+  "val_loss": 1.905940294265747,
+  "val_accuracy": 0.4745989441871643,
+  "test_loss": 2.143820285797119,
+  "test_accuracy": 0.4561699330806732,
+  "n_train": 26513,
+  "n_val": 2992,
+  "n_test": 2966,
+  "learning_rate": 0.001
+ },
+ "log_tho_tung_van": [],
+ "ghi_chu_notebook": "Notebook của lần 1 không được lưu riêng (lần 2 chạy đè trong cùng commit 21ec1dc). Số liệu lấy từ file .json của mô hình, log thô và hình trong thư mục này."
+}

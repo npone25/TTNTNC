@@ -16,7 +16,8 @@ files/*.npz
 
 # Kết quả chạy thử nhanh của notebook (QUICK = True), không dùng cho báo cáo
 thu_nhanh/
-# Checkpoint trung gian của cấp 6
+# Checkpoint trung gian của cấp 6 (khi chạy lại nb4, và bản lưu trữ trong exps)
 files/pg_checkpoints/
+exps/*/checkpoints/
 # Mô hình thử của nb7 (ảnh hưởng seed), tạo lại được
 files/seed_thu/

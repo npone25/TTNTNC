@@ -1,0 +1,142 @@
+---------- ô 1: # QUICK = True: chạy thử vài ván, vài epoch để kiểm tra code (ghi vào thư mục con thu_nhanh/) ----------
+Chế độ: chạy thật. Log: results/logs\ | Hình: results\figures\ | Mô hình: files\
+Cấu hình máy: {'system': 'Windows', 'release': '11', 'processor': 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel', 'cpu_count': 16, 'python': '3.13.5'}
+
+---------- ô 2: pg_cfg = cfg["train_pg"] ----------
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+
+Khởi tạo từ mạng cấp 5
+Số tham số của mạng cấp 6: 350919
+
+gd1 lô 100: thưởng TB 25 lô gần nhất +0.064, điểm {'cap2': 0.15, 'cap5': 0.45}
+
+gd1 lô 200: thưởng TB 25 lô gần nhất +0.032, điểm {'cap2': 0.05, 'cap5': 0.6}
+
+gd1 lô 300: thưởng TB 25 lô gần nhất +0.136, điểm {'cap2': 0.15, 'cap5': 0.475}
+
+gd1 lô 400: thưởng TB 25 lô gần nhất +0.160, điểm {'cap2': 0.1, 'cap5': 0.525}
+
+gd1 lô 500: thưởng TB 25 lô gần nhất +0.168, điểm {'cap2': 0.0, 'cap5': 0.575}
+
+gd1 lô 600: thưởng TB 25 lô gần nhất +0.216, điểm {'cap2': 0.075, 'cap5': 0.7}
+
+gd1 lô 700: thưởng TB 25 lô gần nhất +0.224, điểm {'cap2': 0.0, 'cap5': 0.675}
+
+gd1 lô 800: thưởng TB 25 lô gần nhất +0.208, điểm {'cap2': 0.25, 'cap5': 0.675}
+
+gd1 lô 900: thưởng TB 25 lô gần nhất +0.308, điểm {'cap2': 0.175, 'cap5': 0.575}
+
+gd1 lô 1000: thưởng TB 25 lô gần nhất +0.264, điểm {'cap2': 0.1, 'cap5': 0.6}
+
+gd1 lô 1100: thưởng TB 25 lô gần nhất +0.300, điểm {'cap2': 0.075, 'cap5': 0.6}
+
+gd1 lô 1200: thưởng TB 25 lô gần nhất +0.248, điểm {'cap2': 0.1, 'cap5': 0.7}
+
+gd1 lô 1300: thưởng TB 25 lô gần nhất +0.300, điểm {'cap2': 0.05, 'cap5': 0.85}
+
+gd1 lô 1400: thưởng TB 25 lô gần nhất +0.332, điểm {'cap2': 0.05, 'cap5': 0.5}
+
+gd1 lô 1500: thưởng TB 25 lô gần nhất +0.248, điểm {'cap2': 0.0, 'cap5': 0.7}
+
+gd2 lô 100: thưởng TB 25 lô gần nhất +0.132, điểm {'cap2': 0.1, 'cap5': 0.475}
+
+gd2 lô 200: thưởng TB 25 lô gần nhất +0.316, điểm {'cap2': 0.15, 'cap5': 0.675}
+
+gd2 lô 300: thưởng TB 25 lô gần nhất +0.076, điểm {'cap2': 0.1, 'cap5': 0.55}
+
+gd2 lô 400: thưởng TB 25 lô gần nhất +0.084, điểm {'cap2': 0.1, 'cap5': 0.625}
+
+gd2 lô 500: thưởng TB 25 lô gần nhất +0.144, điểm {'cap2': 0.05, 'cap5': 0.5}
+
+gd2 lô 600: thưởng TB 25 lô gần nhất +0.036, điểm {'cap2': 0.1, 'cap5': 0.7}
+
+gd2 lô 700: thưởng TB 25 lô gần nhất +0.232, điểm {'cap2': 0.2, 'cap5': 0.825}
+
+gd2 lô 800: thưởng TB 25 lô gần nhất +0.128, điểm {'cap2': 0.1, 'cap5': 0.825}
+
+gd2 lô 900: thưởng TB 25 lô gần nhất +0.084, điểm {'cap2': 0.25, 'cap5': 0.9}
+
+gd2 lô 1000: thưởng TB 25 lô gần nhất +0.128, điểm {'cap2': 0.05, 'cap5': 0.675}
+
+gd2 lô 1100: thưởng TB 25 lô gần nhất +0.228, điểm {'cap2': 0.15, 'cap5': 0.8}
+
+gd2 lô 1200: thưởng TB 25 lô gần nhất +0.172, điểm {'cap2': 0.05, 'cap5': 0.7}
+
+gd2 lô 1300: thưởng TB 25 lô gần nhất +0.148, điểm {'cap2': 0.05, 'cap5': 0.8}
+
+gd2 lô 1400: thưởng TB 25 lô gần nhất +0.064, điểm {'cap2': 0.15, 'cap5': 0.75}
+
+gd2 lô 1500: thưởng TB 25 lô gần nhất +0.252, điểm {'cap2': 0.0, 'cap5': 1.0}
+
+Tổng thời gian huấn luyện: 1601 giây
+Số checkpoint đã lưu: 12
+
+---------- ô 3: candidates = list(report["stage2"]["checkpoints"]) + [ex.model("pg_conn.keras")] ----------
+Chọn: gd2_lo1000.keras với score 0.8
+
+          checkpoint  score đấu cấp 5
+0   gd1_lo0250.keras            0.540
+1   gd1_lo0500.keras            0.620
+2   gd1_lo0750.keras            0.635
+3   gd1_lo1000.keras            0.610
+4   gd1_lo1250.keras            0.645
+5   gd1_lo1500.keras            0.645
+6   gd2_lo0250.keras            0.680
+7   gd2_lo0500.keras            0.655
+8   gd2_lo0750.keras            0.760
+9   gd2_lo1000.keras            0.800
+10  gd2_lo1250.keras            0.760
+11  gd2_lo1500.keras            0.790
+12     pg_conn.keras            0.790
+
+---------- ô 4: def rolling_mean(values, window): ----------
+<Figure size 1200x420 with 2 Axes>
+
+---------- ô 5: rq2_cfg = cfg["rq2"] ----------
+cap6 vs cap5: 145-6-49 (thắng-hòa-thua), score 0.740 [0.675, 0.796], thời gian TB 1.4 ms, p95 2.2 ms
+
+cap5 vs cap1: 170-0-30 (thắng-hòa-thua), score 0.850 [0.794, 0.893], thời gian TB 1.3 ms, p95 2.3 ms
+
+cap6 vs cap1: 166-0-34 (thắng-hòa-thua), score 0.830 [0.772, 0.876], thời gian TB 1.3 ms, p95 2.1 ms
+
+cap5 vs cap2: 26-0-174 (thắng-hòa-thua), score 0.130 [0.090, 0.184], thời gian TB 1.4 ms, p95 2.4 ms
+
+cap6 vs cap2: 18-1-181 (thắng-hòa-thua), score 0.092 [0.060, 0.141], thời gian TB 1.5 ms, p95 2.6 ms
+
+cap5 vs cap3: 16-49-135 (thắng-hòa-thua), score 0.203 [0.153, 0.264], thời gian TB 1.7 ms, p95 2.5 ms
+
+cap6 vs cap3: 7-0-193 (thắng-hòa-thua), score 0.035 [0.017, 0.070], thời gian TB 1.7 ms, p95 2.5 ms
+
+cap5 vs cap4: 8-1-191 (thắng-hòa-thua), score 0.043 [0.022, 0.080], thời gian TB 1.8 ms, p95 3.0 ms
+
+cap6 vs cap4: 3-1-196 (thắng-hòa-thua), score 0.018 [0.006, 0.047], thời gian TB 1.9 ms, p95 3.0 ms
+
+  tác tử đối thủ  số ván  thắng  hòa  thua  score      Wilson 95%  TB (ms)  \
+0   cap6    cap5     200    145    6    49  0.740  [0.675, 0.796]      1.4   
+1   cap5    cap1     200    170    0    30  0.850  [0.794, 0.893]      1.3   
+2   cap6    cap1     200    166    0    34  0.830  [0.772, 0.876]      1.3   
+3   cap5    cap2     200     26    0   174  0.130  [0.090, 0.184]      1.4   
+4   cap6    cap2     200     18    1   181  0.092  [0.060, 0.141]      1.5   
+5   cap5    cap3     200     16   49   135  0.203  [0.153, 0.264]      1.7   
+6   cap6    cap3     200      7    0   193  0.035  [0.017, 0.070]      1.7   
+7   cap5    cap4     200      8    1   191  0.043  [0.022, 0.080]      1.8   
+8   cap6    cap4     200      3    1   196  0.018  [0.006, 0.047]      1.9   
+
+   p95 (ms)  xử thua  
+0       2.2        0  
+1       2.3        0  
+2       2.1        0  
+3       2.4        0  
+4       2.6        0  
+5       2.5        0  
+6       2.5        0  
+7       3.0        0  
+8       3.0        0
+
+---------- ô 6: # Score của cấp 5 và cấp 6 trước cùng một đối thủ ----------
+<Figure size 700x420 with 1 Axes>
+
+---------- ô 7: tactics_path = ex.model("tactics.json") ----------
+  tác tử  win_now  must_block  double_threat    all
+0   cap5    0.143       0.462          0.308  0.300
+1   cap6    0.286       0.385          0.308  0.325

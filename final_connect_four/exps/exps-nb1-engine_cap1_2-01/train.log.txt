@@ -1,0 +1,74 @@
+---------- ô 1: # QUICK = True: chạy thử vài ván, vài epoch để kiểm tra code (ghi vào thư mục con thu_nhanh/) ----------
+Chế độ: chạy thật. Log: results/logs\ | Hình: results\figures\ | Mô hình: files\
+Cấu hình máy: {'system': 'Windows', 'release': '11', 'processor': 'Intel64 Family 6 Model 154 Stepping 3, GenuineIntel', 'cpu_count': 16, 'python': '3.13.5'}
+
+---------- ô 2: env = conn() ----------
+Nước hợp lệ lúc đầu: [1, 2, 3, 4, 5, 6, 7]
+. . . . . . .
+. . . . . . .
+. . . . . . .
+. . . . . . .
+. . . O . . .
+. . X X . . .
+1 2 3 4 5 6 7
+Lượt: yellow | kết thúc: False | kết quả: None
+
+---------- ô 3: # clone(): bản sao độc lập, đi trên bản sao không ảnh hưởng bàn thật ----------
+Bàn thật có 3 nước, bản sao có 4 nước
+Sau undo, bản sao còn 3 nước
+
+---------- ô 4: # Thắng hàng dọc: đỏ đi cột 1 bốn lần, vàng đi cột 2 ----------
+. . . . . . .
+. . . . . . .
+X . . . . . .
+X O . . . . .
+X O . . . . .
+X O . . . . .
+1 2 3 4 5 6 7
+Kết thúc: True | reward: 1 | người thắng: red
+Nước sai bị chặn: Ván đã kết thúc, không thể đi thêm.
+
+---------- ô 5: # Cột đầy cũng bị chặn ----------
+Cột 1 còn đi được? False
+Nước sai bị chặn: Cột 1 đã đầy.
+
+---------- ô 6: def perft(env, depth): ----------
+   độ sâu  số thế     7^d  khớp  giây
+0       1       7       7  True  0.00
+1       2      49      49  True  0.00
+2       3     343     343  True  0.01
+3       4    2401    2401  True  0.05
+4       5   16807   16807  True  0.32
+5       6  117649  117649  True  2.33
+
+---------- ô 7: import subprocess ----------
+88 passed in 52.71s
+
+---------- ô 8: n_games = ex.n(cfg["tournament"]["games_per_pair"], 10) ----------
+cap2 vs cap1: 199-0-1 (thắng-hòa-thua), score 0.995 [0.972, 0.999], thời gian TB 5.1 ms, p95 8.6 ms
+cap2 vs random: 199-0-1 (thắng-hòa-thua), score 0.995 [0.972, 0.999], thời gian TB 5.0 ms, p95 8.3 ms
+cap1 vs random: 94-0-106 (thắng-hòa-thua), score 0.470 [0.402, 0.539], thời gian TB 0.0 ms, p95 0.0 ms
+
+  tác tử đối thủ  số ván  thắng  hòa  thua  score      Wilson 95%  TB (ms)  \
+0   cap2    cap1     200    199    0     1  0.995  [0.972, 0.999]      5.1   
+1   cap2  random     200    199    0     1  0.995  [0.972, 0.999]      5.0   
+2   cap1  random     200     94    0   106  0.470  [0.402, 0.539]      0.0   
+
+   p95 (ms)  xử thua  
+0       8.6        0  
+1       8.3        0  
+2       0.0        0
+
+---------- ô 9: # Cấp 2 đã dùng luật nào bao nhiêu lần (LAST_INFO["rule"] được ghi trong log) ----------
+          luật  số nước  tỷ lệ
+0  random_safe     1010  0.423
+1   look_ahead      515  0.216
+2          win      398  0.167
+3       center      370  0.155
+4        block       92  0.039
+
+---------- ô 10: # Ảnh hưởng bên đi trước trên toàn bộ ván của notebook này ----------
+{'games': 600,
+ 'red_win_rate': 0.5233333333333333,
+ 'draw_rate': 0.0,
+ 'yellow_win_rate': 0.4766666666666667}
