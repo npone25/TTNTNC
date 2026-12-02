@@ -65,10 +65,16 @@ TensorFlow từ bản 2.11 không hỗ trợ GPU trên Windows thường, nên m
 
 ## 3. Demo
 
-    python play.py            # cửa sổ bàn cờ, bấm chuột để đi
+    python play.py            # cửa sổ bàn cờ (tkinter, có sẵn trong Python), bấm chuột để đi
     python play.py --text     # chỉ in bàn cờ dạng chữ, gõ số cột
 
-Chọn cấp độ AI (1-7) cho từng bên; chơi người–máy hoặc máy–máy.
+Chọn người chơi (0) hoặc cấp AI (1-7) cho từng bên, rồi chọn chế độ chơi của cấp đó ở bảng bên phải và bấm Ván mới. Lựa chọn đầu tiên và giá trị mặc định luôn là cấu hình của giải đấu. Biểu đồ dưới bàn cờ cho thấy máy đã tính gì ở từng cột; bốn quân thắng được tô sáng.
+
+- Cấp 1, 2: không có tùy chọn; cấp 2 hiện luật đã dùng ở mỗi nước.
+- Cấp 3: Alpha-Beta hoặc Minimax thuần (không cắt tỉa); độ sâu cố định (1-6) hoặc giới hạn thời gian mỗi nước (đào sâu dần). Hiện số nút đã xét, độ sâu đạt được và điểm từng cột, nên thấy ngay cắt tỉa giảm bao nhiêu nút ở cùng độ sâu.
+- Cấp 4: số mô phỏng cố định hoặc giới hạn thời gian mỗi nước. Hiện số mô phỏng và số lượt thăm từng cột.
+- Cấp 5, 6: đi cột xác suất cao nhất hoặc rút ngẫu nhiên theo xác suất. Hiện xác suất từng cột.
+- Cấp 7: đầy đủ (prior + value), chỉ mạng value, chỉ prior, hoặc MCTS thuần (bốn cấu hình ablation RQ3); số mô phỏng cố định hoặc giới hạn thời gian. Hiện số mô phỏng, lượt thăm và prior P từng cột.
 
 ## 4. Chạy thí nghiệm và huấn luyện
 

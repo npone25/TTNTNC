@@ -192,7 +192,8 @@ def MiniMax_conn(env, depth=3, prune=True, time_limit=None, max_depth=20):
     if time_limit is None:
         search = Search(prune=prune)
         scores = search.root_scores(env, depth)
-        LAST_INFO = {"nodes": search.nodes, "depth": depth, "seconds": time.perf_counter() - start}
+        LAST_INFO = {"nodes": search.nodes, "depth": depth, "seconds": time.perf_counter() - start,
+                     "scores": scores}
         return pick_best(scores)
 
     # chế độ thời gian: độ sâu 0 luôn chạy xong để chắc chắn có nước trả về
@@ -214,5 +215,6 @@ def MiniMax_conn(env, depth=3, prune=True, time_limit=None, max_depth=20):
             break
         if time.perf_counter() >= deadline:
             break
-    LAST_INFO = {"nodes": total_nodes, "depth": reached, "seconds": time.perf_counter() - start}
+    LAST_INFO = {"nodes": total_nodes, "depth": reached, "seconds": time.perf_counter() - start,
+                 "scores": scores}
     return pick_best(scores)
